@@ -1,0 +1,8 @@
+# Distribute native scenes via GitHub Releases.
+*.blend*
+*.blend@
+/renders/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
