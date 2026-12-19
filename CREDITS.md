@@ -8,8 +8,19 @@
 
 - 校园布局、道路与建筑关系参考[青海大学校园 GIS](https://gis.qhu.edu.cn/)。外观参考校方发布的院系照片和[校园全景导览](https://www.720yun.com/t/79vktbdm0f9)。地理坐标原点、原始轮廓字段、地图瓦片、下载图集、现场照片和全景切片未随模型分发。
 - [八角亭](https://www.720yun.com/t/79vktbdm0f9?scene_id=77377861)的折板、外柱、窗框和暖水瓶，以及[花田](https://www.720yun.com/t/79vktbdm0f9?scene_id=127129168)的栈道、田埂和花序均为生成的几何。朝向、尺寸、台阶和植被密度根据可见资料估计。
-- 校徽、机构图形、原题字、照片展板、门牌实景图面、配乐与影片均未发布。公开版用[思源宋体](https://github.com/adobe-fonts/source-han-serif)重新排字并转成几何，未打包字库。Source Han Serif CN Bold © 2017–2022 Adobe，见 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)。
+- 普通楼名、院系全称和指路牌等用[思源宋体](https://github.com/adobe-fonts/source-han-serif)排字并转为网格。未打包字库、其他机构图形、照片展板、门牌实景照片、配乐或影片。Source Han Serif CN Bold © 2017–2022 Adobe，见 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)。
 - 机位与制作流程曾参考 [Edinburgh Through the Lens](https://github.com/w1379/Edinburgh-Through-the-Lens) 的介绍。场景、机位和路径按本项目重新制作。
+
+## 校名与校徽
+
+v1.1.0 采用青海大学官网[青大标识](https://www.qhu.edu.cn/xxgk/qdbz/index.htm)页面所列「青海大学标识.rar」中的《青海大学校标识.ai》。本次建模所用文件与校方下载包中的 AI 文件逐字节一致。原图稿 SHA-256 为 `4a2ace1185bda6dd7808ef2970a8064d575067178803f6eea487a02381c25426`。
+
+| 模型位置 | 图稿与处理 | 查看机位 |
+| --- | --- | --- |
+| 南门、北门、东门 | 第二画板的中文题字。保留各字轮廓和相对字高，按各处碑面调整间距、朝向和金属厚度。 | Prints 19、Film 101、Film 112 |
+| 智慧大厦前雕塑、化工学院南立面 | 第一画板的校徽。中英文、圆环、水纹与日轮共用图稿中心和比例，做成白底蓝红浮雕。 | Prints 20、Film 430 |
+
+三维安装方式、表面反光和环境光照由本项目制作。学校图形仅用于呈现校园场景，模型中只包含安装后的网格，未附 AI 文件或原始标识包。校名题字与校徽在模型和配图中均不适用本项目的 CC BY 4.0 或 MIT 许可。使用学校标识请参照校方资料并自行确认适用条件。本项目由个人制作，不代表校方。
 
 ## 地形与植被
 

@@ -1,25 +1,39 @@
 # Qinghai University · Campus in Summer
 
-[Download the editable Blender scene (311 MiB)](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.0.0/QHU-Campus.blend) · [Asset index](index.md) · [中文](../README.md)
+[**Download the Blender scene · 312 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.1.0/QHU-Campus.blend) · [17 rendered stills](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.1.0/QHU-Campus-Gallery.zip) · [Asset index](index.md) · [中文](../README.md)
 
-![A boardwalk leading through the rapeseed field toward the satellite centre](images/field.jpg)
+![The south gate, its truss and the red stone inscription in Prints frame 17](images/south.jpg)
 
-This independent reconstruction of Qinghai University’s main campus in Xining started as the set for a short film. The scene includes editable meshes, instanced foliage, lighting, materials and native camera animation. All 31 images are packed. Open the file in Blender 5.3.1 without add-ons, fonts or automatic script execution.
+This independent reconstruction of Qinghai University’s main campus in Xining began as the set for a short film. The three scenes share editable buildings, terrain, materials, lighting and instanced vegetation. Open `QHU-Campus.blend` in **Blender 5.3.1**. All 31 images are packed, so you can work offline without add-ons, external fonts or automatic script execution.
 
-**Try frame 726 in Film.** A single camera takes you from a flower head along the boardwalk, past the satellite centre and sports hall, through the science park skywalk, then up above campus. At frame 1243, the same field is visible between the two running tracks.
+## A closer look at the gates
+
+Choose **02 · Prints** in the top bar. Set the timeline to frame **19** and press **F12** to see the raised metal characters on the south gate stone. Advance one frame and render again to see the university emblem on the sculpture.
+
+| South gate · Prints 19 | University emblem · Prints 20 |
+| --- | --- |
+| ![Metal calligraphy mounted on red stone](images/inscription.jpg) | ![Blue lettering, a red sun and blue water in the university emblem](images/emblem.jpg) |
+
+Version 1.1.0 uses the [university’s published artwork](https://www.qhu.edu.cn/xxgk/qdbz/index.htm) for the inscriptions at the south, north and east gates and the emblems on the sculpture and chemistry building. The geometry lives in collection `62 · 校名与校徽`. Disable the collection for both viewport and rendering to omit all five installations.
+
+## Explore the campus
 
 | Scene | Timeline | Starting point |
 | --- | --- | --- |
-| 01 · Film | 1–1296 at 24 fps | Frame 22 for the south gate, 623 for the pavilion, 766 for the view above. |
-| 02 · Prints | 18 compositions | Frame 18 looks through the skywalk. |
-| 03 · Survey | 231 indexed views | Frame 26 shows the library. Frame 126 shows the pavilion. |
+| 01 · Film | 1–1296 at 24 fps | South gate at 22, pavilion at 623, boardwalk at 766. |
+| 02 · Prints | 20 compositions | Frame 18 looks through the science park skywalk. |
+| 03 · Survey | 231 indexed views | Enter 26 for the library, 46 for mechanical engineering, 126 for the pavilion or 139 for ecological and environmental engineering. |
 
-Choose a scene in the top bar. Press **F12** to render or **Numpad 0** to leave camera view. Search the Outliner for `QHU_126` and use **View → Frame Selected**. All three scenes share their environment. There are 231 indexed models, including 37 nested volumes. Some facade details live in separate instancer objects.
+Press **Numpad 0** to leave camera view. Search for `QHU_126` in the Outliner and use **View → Frame Selected** to inspect the pavilion. The [asset index](index.md) lists 231 models, including 37 nested volumes. Some facade details are separate instancers.
 
-![The folded roof and open colonnade of the octagonal pavilion](images/pavilion.jpg)
+![A timber boardwalk through the rapeseed field toward the satellite centre](images/field.jpg)
 
-The [guide](guide.md) includes commands for stills and file checks. The [plant generator](../scripts/rapeseed.py) can create a stand-alone rapeseed mesh without downloading the campus.
+Start at **Film frame 726**. One camera travels from a flower head along the boardwalk, past the satellite centre and sports hall, through the skywalk and up above campus. At frame 1243 you can spot the same field between the two running tracks.
 
-Original assets and images are licensed under [CC BY 4.0](../LICENSE.md). Python scripts are licensed under [MIT](../LICENSES/MIT.txt). Credit **Wtrwx · QHU Campus 3D**, link to the source and license, and indicate changes. See [credits](../CREDITS.md) for third-party terms.
+The [gallery](gallery.md) lists the exact frame and render settings for each still. The [guide](guide.md) covers offline checks and rendering. The [stand-alone plant generator](../scripts/rapeseed.py) creates a rapeseed mesh without the campus download.
 
-This is an unofficial visual interpretation with estimated dimensions and simplified interiors. The release excludes music, university insignia, original survey data, reference photographs and reproduced exhibit panels.
+## Attribution
+
+Credit [Wtrwx · QHU Campus 3D](https://github.com/Wtrwx/QHU-Campus-3D), link to [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and describe your changes to the original artwork. The scripts use the [MIT License](../LICENSES/MIT.txt). **The university wordmark and emblem are excluded from the project licenses**, including their appearance in renders. See [license scope](../LICENSE.md) and [credits](../CREDITS.md).
+
+This is an unofficial interpretation with estimated dimensions and simplified interiors. Qinghai University has not endorsed the project. The release excludes music, the original identity files, raw survey data, reference photos and reproduced exhibit panels.

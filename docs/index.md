@@ -1,6 +1,6 @@
 # 主校区模型索引
 
-[回到首页](../README.md)　·　[下载 Blender 文件](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.0.0/QHU-Campus.blend)
+[回到首页](../README.md)　·　[下载 Blender 文件](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.1.0/QHU-Campus.blend)
 
 选择场景 **03 · Survey**，在时间轴输入第一列帧号。例如，输入 `145` 会看到卫星中心。要调整白色球顶，在大纲搜索 `QHU_143`。这两个编号属于同一组建筑。
 

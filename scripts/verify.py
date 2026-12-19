@@ -1,4 +1,4 @@
-"""Validate a local copy of the v1.0.0 Blender release without rendering."""
+"""Validate a local copy of the v1.1.0 Blender release without rendering."""
 
 from collections import Counter
 from hashlib import sha256
@@ -83,10 +83,38 @@ def check_collections():
     print("Nested objects:", sum(bool(obj.get("part_of")) for obj in models.values()))
 
 
+def university_marks():
+    group = data.collections.get("62 · 校名与校徽")
+    require(
+        group is not None and not group.hide_render and not group.hide_viewport,
+        "Missing university marks",
+    )
+    expected = {
+        **{("wordmark", site): 4 for site in ("QHU_095", "QHU_158", "QHU_204")},
+        ("seal", "QHU_033"): 1,
+        ("seal", "QHU_047"): 1,
+    }
+    counts = Counter((o.get("qhu_mark"), o.get("site")) for o in group.objects)
+    require(counts == expected, "Check the three inscriptions and two emblems")
+    for o in group.objects:
+        require(o.type == "MESH" and len(o.data.polygons) > 0, o.name)
+        require(not o.hide_render and not o.hide_viewport, o.name)
+        require(o.get("source") == "https://www.qhu.edu.cn/xxgk/qdbz/index.htm", o.name)
+        require(all(s.objects.get(o.name) == o for s in data.scenes), o.name)
+        if o["qhu_mark"] == "seal":
+            require(o["artboard"] == 1 and len(o.material_slots) == 3, o.name)
+        else:
+            require(o["artboard"] == 2, o.name)
+    for gate in ("南门", "北门", "东门"):
+        for char in "青海大学":
+            require(f"{gate} · 校名 {char}" in group.objects, f"{gate} · {char}")
+    print("University marks validated at five locations")
+
+
 def cameras():
     specs = {
         "01 · Film": (1296, 16),
-        "02 · Prints": (18, 18),
+        "02 · Prints": (20, 20),
         "03 · Survey": (231, 231),
     }
     require(set(data.scenes.keys()) == set(specs), "Check the selected Blender file")
@@ -117,6 +145,9 @@ def cameras():
                 )
             if scene.name.endswith("Prints"):
                 require(frame == i, cam.name)
+                if i in (19, 20):
+                    expected = {19: "South_Inscription", 20: "Sculpture_Emblem"}
+                    require(cam.name == expected[i], cam.name)
         if scene.name.endswith("Film"):
             require(
                 len(scene.timeline_markers) == 32
@@ -130,5 +161,6 @@ def cameras():
 if __name__ == "__main__":
     assets()
     check_collections()
+    university_marks()
     cameras()
     print("QHU Campus 3D verification passed.")
