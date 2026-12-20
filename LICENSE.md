@@ -15,6 +15,6 @@ The original contributions to the model, camera animation, renders and documenta
 
 > [QHU Campus 3D](https://github.com/Wtrwx/QHU-Campus-3D) by Wtrwx · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-改编时请说明改动，例如“基于 v1.2.0，重新布光并修改了相机路径”。复用附带的第三方内容时请同时保留适用的[来源说明](CREDITS.md)。分发脚本或其中的实质性部分时请保留 MIT 许可与版权声明。
+改编时请说明改动，例如“基于 v1.2.1，重新布光并修改了相机路径”。复用附带的第三方内容时请同时保留适用的[来源说明](CREDITS.md)。分发脚本或其中的实质性部分时请保留 MIT 许可与版权声明。
 
 青海大学、院系和场所名称仅用于识别取景地点。本项目不代表校方，许可不授予任何机构名称或标志的商标权，也不表示相关机构为衍生作品背书。

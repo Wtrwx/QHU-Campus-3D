@@ -1,10 +1,14 @@
 # Qinghai University · Campus in Summer
 
-[**Download the Blender scene · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend) · [Gallery with captioned 4K views](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip) · [Asset index](index.md) · [中文](../README.md)
+[**Download the Blender scene · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.1/QHU-Campus.blend) · [Gallery with captioned 4K views](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.1/QHU-Campus-Gallery.zip) · [Asset index](index.md) · [中文](../README.md)
 
 ![The sculpture on the lawn in front of the shared academic building, Faculties frame 6](images/faculties/06.jpg)
 
 This independent reconstruction of Qinghai University’s main campus in Xining began as the set for a short film. Four scenes share editable buildings, terrain, materials and instanced vegetation. Open `QHU-Campus.blend` in **Blender 5.3.1**. All 31 images are packed, so you can work offline without add-ons, external fonts or automatic script execution.
+
+## East track water tower in v1.2.1
+
+Open **03 · Survey** at frame **142** for the [water tower beside the basketball courts](images/water-tower.jpg). The narrow concrete shaft supports a wider tank. The update removes the apartment windows and air conditioners that the generic building template added. The same mesh appears behind the [pavilion at Film frame 623](images/pavilion.jpg). The height, partly hidden base and maintenance hardware are estimates based on [campus panoramas](../CREDITS.md#东田径场水塔). A [standalone example](../scripts/water_tower.py) builds the tower at the 3D cursor.
 
 ## Faculty views in v1.2.0
 
@@ -16,7 +20,7 @@ Open the model and press **F12**. The first view shows the emblem on the hand sc
 | **Ecological and Environmental Engineering · frame 8** | **South gate · Prints 17** |
 | ![Five-storey building around a garden](images/faculties/08.jpg) | ![The south gate and the red stone inscription](images/south.jpg) |
 
-The [faculty table](gallery.md#学院写真) covers 13 undergraduate schools in 11 campus views, plus three close-ups. Agriculture and Animal Husbandry shares a view of Yifu Hall with Forestry and Grassland. Each of the 11 main views comes in two 4K versions, one with the Chinese school names and one without. The gallery also includes three 2560 × 1440 details and 17 campus stills. Extract the ZIP and open `index.html` offline. Select **无字原图** for the clean render. Blender renders the clean version. To add the titles to your own renders, open the [caption tool](../scripts/faculty_titles.html) locally.
+The [faculty table](gallery.md#学院写真) covers 13 undergraduate schools in 11 campus views, plus three close-ups. Agriculture and Animal Husbandry shares a view of Yifu Hall with Forestry and Grassland. Each of the 11 main views comes in two 4K versions, one with the Chinese school names and one without. The gallery also includes three 2560 × 1440 details and 18 campus stills. Extract the ZIP and open `index.html` offline. Select **无字原图** for the clean render. Blender renders the clean version. To add the titles to your own renders, open the [caption tool](../scripts/faculty_titles.html) locally.
 
 To render the new views from the repository root, put the release file alongside the README and run the following command.
 

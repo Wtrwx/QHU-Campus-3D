@@ -1,11 +1,14 @@
-"""Validate a local copy of the v1.2.0 Blender release without rendering."""
+"""Validate a local copy of the v1.2.1 Blender release without rendering."""
 
 from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
 
+import bmesh
 import bpy
+from bpy_extras.object_utils import world_to_camera_view
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[1]
 data = bpy.data
@@ -134,6 +137,55 @@ def university_marks():
     print("University marks validated at eight locations")
 
 
+def east_water_tower():
+    tower = next(o for o in data.objects if o.get("uid") == "QHU_142")
+    require(tower.get("structure") == "水塔" and "水塔" in tower.name, "Water tower")
+    require(len(tower.vertex_groups) == 5, "Missing water tower parts")
+    require(
+        all(slot.name.startswith("水塔 · ") for slot in tower.material_slots),
+        "Unexpected facade material",
+    )
+    mesh = bmesh.new()
+    try:
+        mesh.from_mesh(tower.data)
+        require(all(e.is_manifold and e.is_contiguous for e in mesh.edges), "Tower seams")
+        require(mesh.calc_volume(signed=True) > 0, "Tower normals")
+    finally:
+        mesh.free()
+    # The tower's support is narrower than the tank. Detect a return to the
+    # generic straight residential shell even if the asset name is unchanged.
+    lower = [v.co.xy.length for v in tower.data.vertices if 1 < v.co.z < 18]
+    upper = [v.co.xy.length for v in tower.data.vertices if 22 < v.co.z < 33]
+    require(lower and upper and max(lower) < 2.6 < 3.8 < max(upper), "Tower profile")
+    for ob in data.objects:
+        if ob.type != "MESH":
+            continue
+        owners = ob.data.attributes.get("qhu_uid")
+        if owners:
+            require(all(p.value != 142 for p in owners.data), "Windows on water tower")
+        if ob.name.startswith(("窗 · ", "分体外机 ×")) and "instance_count" in ob:
+            require(ob["instance_count"] == len(ob.data.vertices), "Instance count")
+            for v in ob.data.vertices:
+                offset = ob.matrix_world @ v.co - tower.matrix_world.translation
+                require(offset.xy.length > 4.5 or offset.z < 0, "Stray tower attachment")
+    scene = data.scenes["03 · Survey"]
+    cam = data.objects["Survey_142"]
+    # Blender has not evaluated a camera in an inactive scene on first load.
+    previous, frame = bpy.context.window.scene, scene.frame_current
+    try:
+        bpy.context.window.scene = scene
+        scene.frame_set(142)
+        scene.view_layers[0].update()
+        require(scene.camera == cam, "Survey 142 marker")
+        for corner in tower.bound_box:
+            p = world_to_camera_view(scene, cam, tower.matrix_world @ Vector(corner))
+            require(p.z > 0 and 0 < p.x < 1 and 0 < p.y < 1, "Survey 142 clips tower")
+    finally:
+        scene.frame_set(frame)
+        bpy.context.window.scene = previous
+    print("East track water tower verified, with no residential windows or AC units")
+
+
 def cameras():
     specs = {
         "01 · Film": (1296, 16),
@@ -144,7 +196,7 @@ def cameras():
     require(set(data.scenes.keys()) == set(specs), "Check the selected Blender file")
     for scene in data.scenes:
         end, count = specs[scene.name]
-        require(scene.get("asset_version") == "1.2.0", f"Version: {scene.name}")
+        require(scene.get("asset_version") == "1.2.1", f"Version: {scene.name}")
         require(not scene.render.use_stamp_filename, f"File stamp: {scene.name}")
         require(
             scene.render.filepath.startswith("//renders/"), "Unexpected output path"
@@ -213,5 +265,6 @@ if __name__ == "__main__":
     assets()
     check_collections()
     university_marks()
+    east_water_tower()
     cameras()
     print("QHU Campus 3D verification passed.")

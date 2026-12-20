@@ -1,6 +1,6 @@
 # 主校区模型索引
 
-[回到首页](../README.md)　·　[下载 Blender 文件](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend)
+[回到首页](../README.md)　·　[下载 Blender 文件](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.1/QHU-Campus.blend)
 
 选择场景 **03 · Survey**，在时间轴输入第一列帧号。例如，输入 `145` 会看到卫星中心。要调整白色球顶，在大纲搜索 `QHU_143`。这两个编号属于同一组建筑。
 
@@ -153,7 +153,7 @@
 | 139 | `QHU_139` | 雨化楼（生态环境工程学院） | 庭院、转角侧翼和门廊 |  |
 | 140 | `QHU_140` | 祥云楼（后勤服务中心） |  |  |
 | 141 | `QHU_141` | 附属体 |  | QHU_125 |
-| 142 | `QHU_142` | 附属体 |  |  |
+| 142 | `QHU_142` | [东田径场水塔](images/water-tower.jpg) | 老操场西南侧，篮球场旁 |  |
 | 143 | `QHU_143` | 附属体 | 卫星中心 · 球顶 | QHU_145 |
 | 144 | `QHU_144` | 附属体 | 卫星中心 · 上层 | QHU_145 |
 | 145 | `QHU_145` | 附属体 | 卫星中心 · 基座 |  |

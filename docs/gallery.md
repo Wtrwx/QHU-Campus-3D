@@ -1,8 +1,8 @@
 # 青大之夏 · 渲染图集
 
-[首页](../README.md)　·　[下载图集 · 含 4K 院名版](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip)　·　[使用手册](guide.md)　·　[English](english.md)
+[首页](../README.md)　·　[下载图集 · 含 4K 院名版](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.1/QHU-Campus-Gallery.zip)　·　[使用手册](guide.md)　·　[English](english.md)
 
-图集收录 31 处取景，共 42 张 JPG。11 张 4K 学院主图各有院名版和无字版，另有 3 张入口近景和 17 张校园静帧。解压后打开 `index.html`，点击学院主图查看院名版，点击图下的「无字原图」查看同一机位的纯渲染。院名版集中在 `titled/`，无字图在 `images/`。
+图集收录 32 处取景，共 43 张 JPG。11 张 4K 学院主图各有院名版和无字版，另有 3 张入口近景和 18 张校园静帧。解压后打开 `index.html`，点击学院主图查看院名版，点击图下的「无字原图」查看同一机位的纯渲染。院名版集中在 `titled/`，无字图在 `images/`。
 
 ## 学院写真
 
@@ -55,6 +55,10 @@
 
 ## 校园静帧
 
+| 老操场水塔 · Survey 142 | 八角亭 · Film 623 |
+| --- | --- |
+| ![从篮球场上方看水塔斜肩、检修梯与老操场看台](images/water-tower.jpg) | ![透过两幢宿舍楼看八角亭后方的水塔](images/pavilion.jpg) |
+
 ![从南门广场向校内看，双塔与桁架完整入画](images/gate.jpg)
 
 | 卫星中心 · Survey 145 | 木栈道 · Film 766 |
@@ -74,6 +78,7 @@
 | [智慧大厦与草坪上的雕塑](images/sculpture.jpg) | Film | 394 | 1600 × 900 |
 | [化工学院南侧立面](images/chemistry.jpg) | Film | 430 | 1600 × 900 |
 | [图书馆与长廊](images/library.jpg) | Survey | 26 | 1344 × 756 |
+| [东田径场水塔](images/water-tower.jpg) | Survey | 142 | 2560 × 1440 |
 | [八角亭与暖水瓶](images/pavilion.jpg) | Film | 623 | 1600 × 900 |
 | [一枝油菜花](images/flower.jpg) | Film | 726 | 1600 × 900 |
 | [花田中的木栈道](images/field.jpg) | Film | 766 | 1600 × 900 |
@@ -89,7 +94,7 @@ Blender 按 **F12** 直接输出无字图。下载仓库后，在浏览器中打
 
 ## 用命令行复现
 
-把 v1.2.0 的 `QHU-Campus.blend` 放在仓库根目录。下列示例用 Apple Metal，纯 CPU 渲染时去掉 `--device METAL`。硬件和降噪实现不同，像素可能略有差异。若只想看构图，可先把宽度调到 960，采样调到 24。
+把 v1.2.1 的 `QHU-Campus.blend` 放在仓库根目录。下列示例用 Apple Metal，纯 CPU 渲染时去掉 `--device METAL`。硬件和降噪实现不同，像素可能略有差异。若只想看构图，可先把宽度调到 960，采样调到 24。
 
 ```sh
 blender -b --factory-startup --disable-autoexec QHU-Campus.blend \
@@ -112,6 +117,10 @@ blender -b --factory-startup --disable-autoexec QHU-Campus.blend \
 blender -b --factory-startup --disable-autoexec QHU-Campus.blend \
   --python-exit-code 1 -P scripts/render.py -- --scene Survey \
   --frames 26 145 --width 1344 --samples 72 --device METAL --jpg
+
+blender -b --factory-startup --disable-autoexec QHU-Campus.blend \
+  --python-exit-code 1 -P scripts/render.py -- --scene Survey \
+  --frames 142 --width 2560 --samples 110 --device METAL --jpg
 ```
 
 图片中的原创部分适用 [CC BY 4.0](../LICENSE.md)。青海大学校名题字和校徽另见[标识来源](../CREDITS.md#校名与校徽)。

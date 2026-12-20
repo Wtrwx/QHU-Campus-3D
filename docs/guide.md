@@ -1,6 +1,6 @@
 # 使用手册
 
-[首页](../README.md)　·　[模型索引](index.md)　·　[下载场景](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend)
+[首页](../README.md)　·　[模型索引](index.md)　·　[下载场景](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.1/QHU-Campus.blend)
 
 ## 第一次打开
 
@@ -19,6 +19,12 @@
 - 机械工程学院的东侧入口是 `QHU_045`，西侧训练中心是 `QHU_046`。两者沿用原来的组团编号。
 - 药学院后方实验楼是 `QHU_055`，折板立面是 `QHU_056`。在大纲搜索 `QHU_056` 可定位门庭与草坡收边。院墙前四字在集合 62，后三字在集合 61。
 - 雨化楼的五层主楼和转角侧翼归入 `QHU_139`。入口竖牌文字和单色校徽为独立网格。
+
+## 找到老操场旁的水塔
+
+切换到 `03 · Survey` 第 **142** 帧，或在大纲搜索 `QHU_142`。这个对象位于集合 23，四个场景共用同一份网格。编辑模式下，可以用五个顶点组选取筒身与水箱、通风格栅、顶圈护栏、检修梯、顶部检修口与细杆。
+
+要在空场景中研究建模方法，可在 Blender 文本编辑器中打开 [water_tower.py](../scripts/water_tower.py) 并运行。脚本在 3D 游标处添加独立示例，保留场景内已有物体。无需导入照片或下载贴图。也可使用系统 Python 运行该脚本，仅检查网格的边是否成对。
 
 ## 改模型
 
@@ -79,4 +85,4 @@ blender -b --factory-startup --disable-autoexec QHU-Campus.blend \
   --python-exit-code 1 -P scripts/verify.py
 ```
 
-第一条命令核对模型指纹。第二条检查四套机位、13 个学院、模型编号、八处校名与校徽、花田实例数及 [31 张内嵌图的指纹](textures.json)。校验脚本面向原版文件。另存、改材质或增减对象之后，校验结果可能改变。
+第一条命令核对模型指纹。第二条检查四套机位、13 个学院、模型编号、八处校名与校徽、水塔轮廓与窗户归属、花田实例数及 [31 张内嵌图的指纹](textures.json)。校验脚本面向原版文件。另存、改材质或增减对象之后，校验结果可能改变。

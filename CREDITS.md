@@ -11,6 +11,12 @@
 - 普通楼名、院系全称和指路牌等用[思源宋体](https://github.com/adobe-fonts/source-han-serif)排字并转为网格。未打包字库、其他机构图形、照片展板、门牌实景照片、配乐或影片。4K 院名版采用同款字体单独排版。Source Han Serif CN Bold © 2017–2024 Adobe，见 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)。
 - 机位与制作流程曾参考 [Edinburgh Through the Lens](https://github.com/w1379/Edinburgh-Through-the-Lens) 的介绍。场景、机位和路径按本项目重新制作。
 
+## 东田径场水塔
+
+[东田径场航拍](https://www.720yun.com/t/79vktbdm0f9?scene_id=130190969)可见水塔在篮球场与看台旁的位置。[油菜花田航拍](https://www.720yun.com/t/79vktbdm0f9?scene_id=130190971)和[祥云楼街景](https://www.720yun.com/t/79vktbdm0f9?scene_id=77377857)用于核对窄筒身、上部水箱、顶圈护栏和檐下小孔。筒壁接缝由几何生成，表面色差和水痕由程序材质生成。
+
+模型按照片比例估算。塔脚受树木遮挡，高度、检修梯、顶部小构件和通风孔的尺寸与数量均有推定。图集中「东田径场水塔」为描述性名称，供查找模型使用。
+
 ## 学院建筑
 
 - 学院名称和范围参考[青海大学本科招生网](https://zsw.qhu.edu.cn/xyzy/index.htm)。按楼组取景，13 个学院对应 11 张主图。共用画面用于介绍建筑，不能据此确定院系的实际办公位置。
