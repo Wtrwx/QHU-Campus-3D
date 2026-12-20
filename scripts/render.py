@@ -2,7 +2,7 @@
 
 Example from the repository root:
 blender -b --disable-autoexec QHU-Campus.blend --python-exit-code 1 \
-    -P scripts/render.py -- --scene Survey --frames 26 158 --width 960
+    -P scripts/render.py -- --scene Faculties --frames 5 6 8 11 --width 960
 """
 
 import argparse
@@ -10,6 +10,13 @@ import sys
 from pathlib import Path
 
 import bpy
+
+SCENES = {
+    "Film": "01 · Film",
+    "Prints": "02 · Prints",
+    "Survey": "03 · Survey",
+    "Faculties": "04 · 学院写真",
+}
 
 
 def positive(value):
@@ -21,7 +28,7 @@ def positive(value):
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scene", choices=["Film", "Prints", "Survey"], default="Film")
+    parser.add_argument("--scene", choices=SCENES, default="Film")
     parser.add_argument("--frames", type=positive, nargs="+", required=True)
     parser.add_argument("--width", type=positive, default=960)
     parser.add_argument("--samples", type=positive, default=32)
@@ -34,7 +41,11 @@ def main(argv):
     parser.add_argument("--jpg", action="store_true", help="Write JPEG instead of PNG")
     args = parser.parse_args(argv)
     # Rendering a non-active scene can resolve camera markers against the old frame.
-    scene = next(s for s in bpy.data.scenes if s.name.endswith(" · " + args.scene))
+    scene = bpy.data.scenes.get(SCENES[args.scene])
+    if scene is None:
+        parser.error(
+            f"Missing {SCENES[args.scene]}. Check your release and input file."
+        )
     bpy.context.window.scene = scene
     frames = list(dict.fromkeys(args.frames))
     if max(frames) > scene.frame_end:
@@ -58,14 +69,17 @@ def main(argv):
             )
         scene.cycles.device = "GPU"
     scene.cycles.samples = args.samples
-    scene.cycles.adaptive_min_samples = min(args.samples, 6)
+    portraits = args.scene == "Faculties"
+    scene.cycles.adaptive_min_samples = min(args.samples, 12 if portraits else 6)
+    if portraits:
+        scene.cycles.adaptive_threshold = 0.016 if args.width >= 3840 else 0.020
     r = scene.render
     r.resolution_x = args.width
     r.resolution_y = round(args.width * 9 / 16)
     r.resolution_percentage = 100
     r.image_settings.file_format = "JPEG" if args.jpg else "PNG"
     r.image_settings.color_mode = "RGB"
-    r.image_settings.quality = 93
+    r.image_settings.quality = 97 if portraits else 93
     r.use_motion_blur = False
     r.use_stamp_filename = False
     r.use_stamp_date = False
@@ -77,7 +91,7 @@ def main(argv):
             f"Rendering {scene.name}, frame {n}, {scene.camera.name} -> {path}",
             flush=True,
         )
-        bpy.ops.render.render(write_still=True)
+        bpy.ops.render.render(write_still=True, scene=scene.name)
         if not path.is_file() or not path.stat().st_size:
             raise RuntimeError(f"Failed to save {path}")
 
