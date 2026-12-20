@@ -8,7 +8,7 @@
 
 - 校园布局、道路与建筑关系参考[青海大学校园 GIS](https://gis.qhu.edu.cn/)。外观参考校方发布的院系照片和[校园全景导览](https://www.720yun.com/t/79vktbdm0f9)。地理坐标原点、原始轮廓字段、地图瓦片、下载图集、现场照片和全景切片未随模型分发。
 - [八角亭](https://www.720yun.com/t/79vktbdm0f9?scene_id=77377861)的折板、外柱、窗框和暖水瓶，以及[花田](https://www.720yun.com/t/79vktbdm0f9?scene_id=127129168)的栈道、田埂和花序均为生成的几何。朝向、尺寸、台阶和植被密度根据可见资料估计。
-- 普通楼名、院系全称和指路牌等用[思源宋体](https://github.com/adobe-fonts/source-han-serif)排字并转为网格。未打包字库、其他机构图形、照片展板、门牌实景照片、配乐或影片。Source Han Serif CN Bold © 2017–2022 Adobe，见 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)。
+- 普通楼名、院系全称和指路牌等用[思源宋体](https://github.com/adobe-fonts/source-han-serif)排字并转为网格。未打包字库、其他机构图形、照片展板、门牌实景照片、配乐或影片。4K 院名版采用同款字体单独排版。Source Han Serif CN Bold © 2017–2024 Adobe，见 [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt)。
 - 机位与制作流程曾参考 [Edinburgh Through the Lens](https://github.com/w1379/Edinburgh-Through-the-Lens) 的介绍。场景、机位和路径按本项目重新制作。
 
 ## 学院建筑

@@ -1,6 +1,6 @@
 # Qinghai University · Campus in Summer
 
-[**Download the Blender scene · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend) · [31 rendered stills](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip) · [Asset index](index.md) · [中文](../README.md)
+[**Download the Blender scene · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend) · [Gallery with captioned 4K views](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip) · [Asset index](index.md) · [中文](../README.md)
 
 ![The sculpture on the lawn in front of the shared academic building, Faculties frame 6](images/faculties/06.jpg)
 
@@ -16,7 +16,7 @@ Open the model and press **F12**. The first view shows the emblem on the hand sc
 | **Ecological and Environmental Engineering · frame 8** | **South gate · Prints 17** |
 | ![Five-storey building around a garden](images/faculties/08.jpg) | ![The south gate and the red stone inscription](images/south.jpg) |
 
-The [faculty table](gallery.md#学院写真) covers 13 undergraduate schools in 11 campus views, plus three close-ups. Agriculture and Animal Husbandry shares a view of Yifu Hall with Forestry and Grassland. The gallery ZIP includes all 11 main images in 4K, three 2560 × 1440 details and 17 campus stills. Open `index.html` after extraction to browse them offline.
+The [faculty table](gallery.md#学院写真) covers 13 undergraduate schools in 11 campus views, plus three close-ups. Agriculture and Animal Husbandry shares a view of Yifu Hall with Forestry and Grassland. Each of the 11 main views comes in two 4K versions, one with the Chinese school names and one without. The gallery also includes three 2560 × 1440 details and 17 campus stills. Extract the ZIP and open `index.html` offline. Select **无字原图** for the clean render. Blender renders the clean version. To add the titles to your own renders, open the [caption tool](../scripts/faculty_titles.html) locally.
 
 To render the new views from the repository root, put the release file alongside the README and run the following command.
 

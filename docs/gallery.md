@@ -1,8 +1,8 @@
 # 青大之夏 · 渲染图集
 
-[首页](../README.md)　·　[下载 31 张 JPG](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip)　·　[使用手册](guide.md)　·　[English](english.md)
+[首页](../README.md)　·　[下载图集 · 含 4K 院名版](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip)　·　[使用手册](guide.md)　·　[English](english.md)
 
-图集收录 11 张 4K 学院主图、3 张入口近景和 17 张校园静帧。下载压缩包，解压后打开 `index.html`，点击任意画面查看原图。也可以在 Blender 中选择下表的场景，输入帧号后按 F12。
+图集收录 31 处取景，共 42 张 JPG。11 张 4K 学院主图各有院名版和无字版，另有 3 张入口近景和 17 张校园静帧。解压后打开 `index.html`，点击学院主图查看院名版，点击图下的「无字原图」查看同一机位的纯渲染。院名版集中在 `titled/`，无字图在 `images/`。
 
 ## 学院写真
 
@@ -80,6 +80,12 @@
 | [卫星中心](images/station.jpg) | Survey | 145 | 1344 × 756 |
 | [科技园玻璃连廊](images/skywalk.jpg) | Prints | 18 | 1920 × 1080 |
 | [两座田径场之间的花田](images/campus.jpg) | Film | 1243 | 1600 × 900 |
+
+## 在自己的渲染图上加院名
+
+Blender 按 **F12** 直接输出无字图。下载仓库后，在浏览器中打开本地的 [scripts/faculty_titles.html](../scripts/faculty_titles.html)，选择 16∶9 的 JPG 或 PNG，核对院名后保存。工具按原尺寸导出，图片和字体均留在本机。
+
+文件名如 `Faculties-0006.jpg` 会自动对应第 6 帧的两个学院。共用一张画面的院名分置左右，避开雕塑与建筑入口。发布图使用 [Source Han Serif CN Bold](https://github.com/adobe-fonts/source-han-serif)，可自行载入该字体。使用系统字体时字形会有差异。
 
 ## 用命令行复现
 

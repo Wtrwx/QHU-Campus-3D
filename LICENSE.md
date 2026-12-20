@@ -5,11 +5,11 @@
 | 内容 | 许可 |
 | --- | --- |
 | 发布附件 `QHU-Campus.blend` 中由本项目原创的建模、布景、节点设计、灯光及相机动画，仓库和图集附件内的原创渲染图、文档和索引 | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
-| `scripts/` 下的原创 Python 代码 | [MIT](LICENSES/MIT.txt) |
+| `scripts/` 下的原创代码，包括院名排版工具 | [MIT](LICENSES/MIT.txt) |
 | 青海大学校名题字和校徽，包括模型集合 `62 · 校名与校徽` 及配图中的相应图形 | 不在项目许可范围内，见[标识来源](CREDITS.md#校名与校徽) |
 | 其他第三方素材、参考资料与地形来源 | 按各自条款使用，详见 [Credits](CREDITS.md) |
 
-The original contributions to the model, camera animation, renders and documentation are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Original Python scripts are provided under the [MIT License](LICENSES/MIT.txt). Both licenses exclude the Qinghai University wordmark and emblem, including their geometry and appearance in renders. Third-party materials retain their own terms.
+The original contributions to the model, camera animation, renders and documentation are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The original scripts and offline caption tool are provided under the [MIT License](LICENSES/MIT.txt). Both licenses exclude the Qinghai University wordmark and emblem, including their geometry and appearance in renders. Third-party materials retain their own terms.
 
 ## 署名示例
 

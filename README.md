@@ -2,7 +2,7 @@
 
 **QHU Campus 3D**　西宁，青海　/　Blender 5.3.1　/　Cycles　/　[v1.2.0](https://github.com/Wtrwx/QHU-Campus-3D/releases/tag/v1.2.0)
 
-[**下载可编辑模型 · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend)　｜　[**下载 31 张渲染图**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip)　｜　[模型索引](docs/index.md)　｜　[使用手册](docs/guide.md)　｜　[English](docs/english.md)
+[**下载可编辑模型 · 320 MiB**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus.blend)　｜　[**下载图集 · 含 4K 院名版**](https://github.com/Wtrwx/QHU-Campus-3D/releases/download/v1.2.0/QHU-Campus-Gallery.zip)　｜　[模型索引](docs/index.md)　｜　[使用手册](docs/guide.md)　｜　[English](docs/english.md)
 
 ![从东院草坪看智慧大厦，金属手形雕塑托起青海大学校徽。学院写真第 6 帧](docs/images/faculties/06.jpg)
 
@@ -20,7 +20,9 @@
 | **生态环境工程学院 · 第 8 帧** | **雨化楼门廊 · 第 13 帧** |
 | ![五层雨化楼与转角的庭院](docs/images/faculties/08.jpg) | ![雨化楼的浅色分缝墙面、深色门廊和右侧金色院牌](docs/images/faculties/13.jpg) |
 
-能源与电气工程学院和地质工程学院共用智慧大厦（求实楼）一景，农牧学院和林草学院共用逸夫楼一景。其余学院的帧号见[学院取景表](docs/gallery.md#学院写真)。图集压缩包包含 **11 张 4K 主图**、3 张 2560 × 1440 近景和 17 张校园静帧。
+能源与电气工程学院和地质工程学院共用智慧大厦（求实楼）一景，农牧学院和林草学院共用逸夫楼一景。其余学院的帧号见[学院取景表](docs/gallery.md#学院写真)。
+
+**11 张 4K 主图均附院名版和无字版**。下载图集，解压后打开 `index.html`，即可查看两个版本。包内还收录了 3 张 2560 × 1440 近景和 17 张校园静帧。Blender 直接输出无字版，重新渲染后可用[离线排版工具](scripts/faculty_titles.html)添加院名。
 
 ## 四套机位，一座校园
 
@@ -73,7 +75,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
 ## 下载与复用
 
 - [模型附件](https://github.com/Wtrwx/QHU-Campus-3D/releases/tag/v1.2.0)内嵌 31 张图像，包含环境光贴图。可离线打开，无需插件、外部字体或脚本自动执行。GitHub 的 **Code → Download ZIP** 只含文档、配图和工具。
-- [渲染图集](docs/gallery.md)列出全部 31 张图的场景、帧号和分辨率。[使用手册](docs/guide.md)介绍相机、集合、命令行渲染和文件校验。
+- [渲染图集](docs/gallery.md)列出 31 个机位的场景、帧号和分辨率。[使用手册](docs/guide.md)介绍相机、集合、命令行渲染和文件校验。
 - [231 个模型编号](docs/index.md)包含 37 个附属体量。多数建筑以外观为主，楼高、窗格和道路有推测与简化。欢迎在 [Issues](https://github.com/Wtrwx/QHU-Campus-3D/issues) 附上编号和帧号指出差异。
 
 这是个人制作的校园可视化作品，未经校方发布或背书。原创模型、文档和渲染图中的原创部分采用 [CC BY 4.0](LICENSE.md)，脚本采用 [MIT](LICENSES/MIT.txt)。**校名题字和校徽不在项目的开放许可范围内**，详见[来源与署名](CREDITS.md)。复用时可复制下行并注明修改。

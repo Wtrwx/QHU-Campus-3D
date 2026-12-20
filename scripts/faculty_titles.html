@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Copyright (c) 2026 Wtrwx. MIT license, see ../LICENSES/MIT.txt -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; font-src blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>学院写真 · 院名排版</title>
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; width:min(92%,1250px); background:#f6f7f5; color:#10283c;
+       font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+header, form, footer { display:flex; align-items:center; gap:20px; flex-wrap:wrap }
+header, footer { justify-content:space-between; padding:22px 0; color:#526474; font-size:14px }
+header { border-bottom:1px solid #bdc9cf }
+header b { letter-spacing:.15em; color:#183753 }
+h1 { font:700 clamp(30px,4vw,60px)/1.3 "Songti SC","Noto Serif CJK SC",serif; margin:28px 0 8px }
+p { margin:0; color:#455968 }
+form { margin:24px 0; align-items:flex-end }
+label { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; font-size:14px; color:#364e61; min-width:0 }
+select,button,input { font:inherit; font-size:15px; color:#10283c; max-width:100% }
+select,button,input::file-selector-button { padding:10px 14px; border:1px solid #b1c1cd;
+                                            background:white; cursor:pointer; min-height:46px }
+input::file-selector-button { font:inherit; color:#16436a; margin-right:10px }
+button { background:#16436a; color:#fff; border:none; padding:11px 24px; margin-left:auto }
+button:disabled { opacity:.5; cursor:default }
+canvas { width:100%; display:block; height:auto; background:#e0e7ea }
+canvas[hidden] { display:none }
+output { display:block; color:#455968; margin-top:12px }
+footer { border-top:1px solid #bdc9cf; margin-top:28px }
+@media(max-width:720px){form{gap:12px}label,button,input,select{width:100%;min-width:0}header,footer{gap:6px}}
+@media(max-width:380px){select{font-size:13px;padding:8px 4px}}
+</style>
+</head>
+<body>
+<header><b>QHU CAMPUS 3D</b><span>04 · 学院写真　/　01 – 11</span></header>
+<main>
+<h1>为院景题名</h1>
+<p>选一张 16∶9 的无字渲染图，核对学院后按原尺寸保存。文件仅在本机处理。发布图使用思源宋体粗体，也可以沿用系统字体。</p>
+<form>
+  <label>渲染图<input id="photo" type="file" accept="image/jpeg,image/png"></label>
+  <label>学院<select id="school"></select></label>
+  <label>中文字体（可选）<input id="font" type="file" accept=".otf,.ttf,.woff,.woff2"></label>
+  <button id="save" type="button" disabled>保存院名版 ↓</button>
+</form>
+<canvas hidden id="sheet" role="img" aria-label="题字预览"></canvas>
+<output id="status" aria-live="polite">支持按 Faculties-0006.jpg 或 06-学院名.jpg 这样的文件名自动选取学院。</output>
+</main>
+<footer><span>青大之夏　/　夏日院景</span><span>Wtrwx · 个人三维复原</span></footer>
+<script>
+"use strict";
+const labels = [
+  ["医学院"], ["农牧学院", "林草学院"], ["化工学院"], ["财经学院"],
+  ["机械工程学院"], ["能源与电气工程学院", "地质工程学院"], ["土木水利学院"],
+  ["生态环境工程学院"], ["藏医学院"], ["计算机技术与应用学院"], ["药学院"]
+];
+const el = id => document.getElementById(id);
+const sheet = el("sheet"), school = el("school"), message = el("status");
+const number = n => String(n).padStart(2, "0");
+labels.forEach((names, i) => school.add(new Option(number(i+1) + "　" + names.join("、"), i)));
+let frame, face, imageVersion = 0, fontVersion = 0;
+
+// Layout in 4K coordinates. Leave the sculpture and the central approach clear.
+function caption(ctx, name, right) {
+  const x = right ? 3664 : 176, baseline = 1996;
+  ctx.save();
+  ctx.font = '700 126px "GalleryTitle","Source Han Serif CN","Songti SC","Noto Serif CJK SC","SimSun",serif';
+  ctx.letterSpacing = "6px";
+  ctx.textAlign = right ? "right" : "left";
+  ctx.shadowColor = "rgba(6,15,23,.50)";
+  ctx.shadowBlur = 11 * sheet.width / 3840;
+  ctx.shadowOffsetY = 4 * sheet.width / 3840;
+  ctx.fillStyle = "#fffdf6";
+  ctx.fillText(name, x, baseline);
+  ctx.fillStyle = "#f6ca78";
+  ctx.fillRect(right ? x-90 : x+5, baseline-154, 85, 6);
+  ctx.restore();
+}
+function render() {
+  if (!frame) return;
+  const names = labels[school.selectedIndex];
+  sheet.width = frame.width;
+  sheet.height = frame.height;
+  const ctx = sheet.getContext("2d", {alpha:false});
+  ctx.drawImage(frame,0,0);
+  ctx.scale(sheet.width/3840, sheet.height/2160);
+  const shade = ctx.createLinearGradient(0,1460,0,2160);
+  shade.addColorStop(0, "rgba(5,18,29,0)");
+  shade.addColorStop(.22, "rgba(5,18,29,.035)");
+  shade.addColorStop(.44, "rgba(5,18,29,.19)");
+  shade.addColorStop(.70, "rgba(5,18,29,.47)");
+  shade.addColorStop(1, "rgba(5,18,29,.62)");
+  ctx.fillStyle = shade;
+  ctx.fillRect(0,1460,3840,700);
+  names.forEach((name, i) => caption(ctx,name,i === 1));
+  sheet.setAttribute("aria-label", names.join("、"));
+  sheet.hidden = false;
+  el("save").disabled = false;
+  message.textContent = names.join("、") + "　·　" + frame.width + " × " + frame.height +
+      (face ? "　·　已载入自选字体" : "　·　使用本机字体");
+}
+school.onchange = render;
+el("photo").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const version = ++imageVersion;
+  el("save").disabled = true;
+  sheet.hidden = true;
+  if (frame) frame.close();
+  frame = null;
+  try {
+    const incoming = await createImageBitmap(file);
+    if (version !== imageVersion) { incoming.close(); return; }
+    if (incoming.width*9 !== incoming.height*16) {
+      incoming.close();
+      message.textContent = "请选择宽高比为 16∶9 的横图，例如 3840 × 2160。";
+      return;
+    }
+    frame = incoming;
+    const n = Number(file.name.match(/^(?:Faculties-)?(\d+)(?=[-.])/i)?.[1]);
+    if (n >= 1 && n <= labels.length) school.selectedIndex = n-1;
+    render();
+  } catch { message.textContent = "未能读取图片，请选择 JPG 或 PNG。"; }
+};
+el("font").onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  const version = ++fontVersion;
+  try {
+    const candidate = new FontFace("GalleryTitle", await file.arrayBuffer(), {weight:"700"});
+    await candidate.load();
+    if (version !== fontVersion) return;
+    if (face) document.fonts.delete(face);
+    document.fonts.add(face = candidate);
+    message.textContent = "已载入字体，请选择渲染图。";
+    render();
+  } catch { message.textContent = "未能读取字体，请选择有效的中文字体文件。"; }
+};
+el("save").onclick = () => {
+  const i = school.selectedIndex;
+  sheet.toBlob(blob => {
+    if (!blob) { message.textContent = "未能导出图片，请重试。"; return; }
+    const a = document.createElement("a");
+    a.download = number(i+1) + "-" + labels[i].join("、") + ".jpg";
+    a.href = URL.createObjectURL(blob);
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  }, "image/jpeg", .98);
+};
+</script>
+</body>
+</html>
